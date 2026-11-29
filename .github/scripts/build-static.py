@@ -354,6 +354,9 @@ th{font-weight:600;color:var(--muted);width:38%}
 .card .p{font-family:'IBM Plex Mono',monospace;font-size:14px;margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chips a{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:13.5px;text-decoration:none}
+.intro{margin-top:28px;max-width:760px}
+.intro h2{font-size:16px;margin:0 0 8px}
+.intro p{font-size:14px;line-height:1.7;margin:0}
 footer{background:var(--surface);border-top:1px solid var(--border);margin-top:20px}
 .ft{max-width:1100px;margin:0 auto;padding:28px 20px;display:grid;grid-template-columns:1fr;gap:20px;font-size:13.5px}
 @media(min-width:760px){.ft{grid-template-columns:1.4fr 1fr 1fr 1.2fr}}
@@ -484,6 +487,32 @@ KAT_SEO = {
     ('anak', 'sweater'): ('Sweater Rajut Anak', 'Sweater Rajut Anak O Neck | Zenoot'),
 }
 KAT_ORDER = {'sweater': 0, 'cardigan': 1}
+
+# Teks pengantar di bawah daftar produk halaman kategori (dibaca Google, tidak mengganggu pembeli).
+# Kunci = jalur kategori huruf kecil, sama seperti KAT_SEO. Kategori yang tidak terdaftar: tanpa teks pengantar.
+# Isi hanya fakta yang benar untuk semua produk di kategori itu; jangan tulis angka yang bisa berubah (gramasi, harga).
+KAT_INTRO = {
+    ('wanita', 'cardigan'): (
+        'Cardigan rajut wanita Zenoot dibuat dari bahan acrylic rajut halus yang nyaman dipakai seharian. '
+        'Ada pilihan polos berkancing gold untuk tampilan basic, dan motif bunga untuk outer yang lebih berkarakter. '
+        'Ketebalannya mulai dari sedang sampai tebal, cocok dipakai dari kerja sampai jalan-jalan. '
+        'Semua model berukuran all size dengan potongan regular, dan panduan ukuran lengkap ada di halaman tiap produk. '
+        'Untuk perawatan, cuci tangan dengan air dingin, jangan diperas keras, lalu jemur diangin-anginkan. '
+        'Zenoot berbasis di Bandung dan mengirim ke seluruh Indonesia.'),
+    ('pria', 'sweater'): (
+        'Sweater rajut pria Zenoot dibuat dari katun rajut dengan ketebalan sedang. '
+        'Pilihannya ada sweater turtleneck slim fit polos dengan detail ribb, dan sweater half zipper motif garis-garis berkerah turtleneck. '
+        'Turtleneck tersedia all size, sedangkan half zipper tersedia ukuran M/L dan XL/XXL. '
+        'Panduan ukuran lengkap ada di halaman tiap produk. '
+        'Cuci tangan dengan air dingin, jangan diperas keras, lalu jemur diangin-anginkan. '
+        'Dikirim dari Bandung ke seluruh Indonesia.'),
+    ('wanita', 'polo knit'): (
+        'Polo knit wanita Zenoot adalah atasan rajut lengan panjang berkerah polo dari bahan acrylic rajut halus. '
+        'Motifnya garis-garis dengan ketebalan sedang, nyaman dipakai dari kerja sampai santai. '
+        'Semua model berukuran all size dengan potongan regular, dan panduan ukurannya ada di halaman tiap produk. '
+        'Untuk perawatan, cuci tangan dengan air dingin, jangan diperas keras, lalu jemur diangin-anginkan. '
+        'Dikirim dari Bandung ke seluruh Indonesia.'),
+}
 
 
 def node_h1(n):
@@ -714,10 +743,12 @@ def category_page(n, ctx):
             for i, p in enumerate(prods)]},
         {'@type': 'BreadcrumbList', 'itemListElement': crumbs_ld}]}
     first = imgs_cache[prods[0]['id']]
+    intro_text = KAT_INTRO.get(tuple(x.lower() for x in n['path']), '')
+    intro = '<section class="intro"><h2>Tentang %s Zenoot</h2><p>%s</p></section>' % (esc(h1), esc(intro_text)) if intro_text else ''
     body = (site_header(ctx['nav_nodes']) + '<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb">%s</nav>'
-            '<h1>%s</h1>%s<div class="grid" style="margin-top:14px">%s</div></main>'
+            '<h1>%s</h1>%s<div class="grid" style="margin-top:14px">%s</div>%s</main>'
             % ('<span class="sep">›</span>'.join(crumbs_html), esc(h1), chips,
-               ''.join(card(p, slugs, imgs_cache) for p in prods)) + site_footer(ctx['foot_nodes']))
+               ''.join(card(p, slugs, imgs_cache) for p in prods), intro) + site_footer(ctx['foot_nodes']))
     page = shell(title, desc, url, body, ld, og_image=first[0][0] if first else '', og_alt=first[0][1] if first else '')
     return url, page
 
