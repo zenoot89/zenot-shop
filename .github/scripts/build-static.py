@@ -354,9 +354,17 @@ th{font-weight:600;color:var(--muted);width:38%}
 .card .p{font-family:'IBM Plex Mono',monospace;font-size:14px;margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chips a{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:13.5px;text-decoration:none}
-.intro{margin-top:28px;max-width:760px}
+.intro{margin-top:28px;max-width:760px;position:relative}
 .intro h2{font-size:16px;margin:0 0 8px}
 .intro p{font-size:14px;line-height:1.7;margin:0}
+.intro .ic{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.intro .ic~p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.intro .ic:checked~p{display:block;-webkit-line-clamp:unset}
+.intro .more{display:inline-block;margin-top:6px;font-size:13.5px;text-decoration:underline;cursor:pointer}
+.intro .more .m2{display:none}
+.intro .ic:checked~.more .m1{display:none}
+.intro .ic:checked~.more .m2{display:inline}
+.intro .ic:focus-visible~.more{outline:2px solid currentColor;outline-offset:3px}
 footer{background:var(--surface);border-top:1px solid var(--border);margin-top:20px}
 .ft{max-width:1100px;margin:0 auto;padding:28px 20px;display:grid;grid-template-columns:1fr;gap:20px;font-size:13.5px}
 @media(min-width:760px){.ft{grid-template-columns:1.4fr 1fr 1fr 1.2fr}}
@@ -488,6 +496,19 @@ KAT_SEO = {
 }
 KAT_ORDER = {'sweater': 0, 'cardigan': 1}
 
+def intro_html(h1, text):
+    """Blok teks pengantar kategori. Teks > 340 karakter dilipat (3 baris + 'Baca selengkapnya') lewat CSS murni;
+    seluruh teks tetap ada di HTML, jadi tetap terbaca Google. Teks pendek tampil penuh tanpa tombol."""
+    if not text:
+        return ''
+    head = '<h2>Tentang %s Zenoot</h2>' % esc(h1)
+    if len(text) <= 340:
+        return '<section class="intro">%s<p>%s</p></section>' % (head, esc(text))
+    return ('<section class="intro">%s<input type="checkbox" id="intro-toggle" class="ic" aria-label="Tampilkan teks lengkap">'
+            '<p>%s</p><label for="intro-toggle" class="more"><span class="m1">Baca selengkapnya</span>'
+            '<span class="m2">Tutup</span></label></section>') % (head, esc(text))
+
+
 # Teks pengantar di bawah daftar produk halaman kategori (dibaca Google, tidak mengganggu pembeli).
 # Kunci = jalur kategori huruf kecil, sama seperti KAT_SEO. Kategori yang tidak terdaftar: tanpa teks pengantar.
 # Isi hanya fakta yang benar untuk semua produk di kategori itu; jangan tulis angka yang bisa berubah (gramasi, harga).
@@ -512,6 +533,28 @@ KAT_INTRO = {
         'Semua model berukuran all size dengan potongan regular, dan panduan ukurannya ada di halaman tiap produk. '
         'Untuk perawatan, cuci tangan dengan air dingin, jangan diperas keras, lalu jemur diangin-anginkan. '
         'Dikirim dari Bandung ke seluruh Indonesia.'),
+    ('wanita', 'sweater'): (
+        'Sweater rajut wanita Zenoot bergaya Korean style, dibuat dari bahan acrylic rajut halus yang nyaman dipakai seharian. '
+        'Modelnya crop berlengan panjang dengan ketebalan tebal, tersedia dalam motif leopard. '
+        'Ukurannya all size dengan potongan regular fit, dan panduan ukuran lengkap ada di halaman produk. '
+        'Untuk perawatan, cuci tangan dengan air dingin, jangan diperas keras, lalu jemur diangin-anginkan. '
+        'Dikirim dari Bandung ke seluruh Indonesia.'),
+    ('anak', 'sweater'): (
+        'Sweater rajut anak Zenoot model O neck (leher bulat) dibuat dari katun rajut dengan ketebalan sedang. '
+        'Potongannya regular, motif polos dengan detail ribb, dan tersedia ukuran anak 2-3 tahun. '
+        'Panduan ukuran ada di halaman produk. Dikirim dari Bandung ke seluruh Indonesia.'),
+    ('wanita',): (
+        'Pakaian rajut wanita Zenoot mencakup sweater, cardigan, dan polo knit yang dibuat dari bahan acrylic rajut halus '
+        'dan nyaman dipakai seharian. Pilihannya ada yang polos, bergaris, sampai bermotif bunga dan leopard, '
+        'dengan ketebalan sedang sampai tebal. Semua model berukuran all size. '
+        'Pilih kategori di atas untuk melihat model yang kamu cari. Zenoot berbasis di Bandung dan mengirim ke seluruh Indonesia.'),
+    ('pria',): (
+        'Pakaian rajut pria Zenoot terdiri dari sweater turtleneck slim fit dan sweater half zipper, '
+        'dibuat dari katun rajut dengan ketebalan sedang. Pilihannya ada yang polos dengan detail ribb dan yang bermotif garis-garis. '
+        'Pilih kategori di atas untuk melihat model lengkapnya. Zenoot berbasis di Bandung dan mengirim ke seluruh Indonesia.'),
+    ('anak',): (
+        'Pakaian rajut anak Zenoot dibuat dari katun rajut dengan model sederhana untuk dipakai sehari-hari. '
+        'Tersedia sweater O neck untuk ukuran anak 2-3 tahun. Zenoot berbasis di Bandung dan mengirim ke seluruh Indonesia.'),
 }
 
 
@@ -744,7 +787,7 @@ def category_page(n, ctx):
         {'@type': 'BreadcrumbList', 'itemListElement': crumbs_ld}]}
     first = imgs_cache[prods[0]['id']]
     intro_text = KAT_INTRO.get(tuple(x.lower() for x in n['path']), '')
-    intro = '<section class="intro"><h2>Tentang %s Zenoot</h2><p>%s</p></section>' % (esc(h1), esc(intro_text)) if intro_text else ''
+    intro = intro_html(h1, intro_text)
     body = (site_header(ctx['nav_nodes']) + '<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb">%s</nav>'
             '<h1>%s</h1>%s<div class="grid" style="margin-top:14px">%s</div>%s</main>'
             % ('<span class="sep">›</span>'.join(crumbs_html), esc(h1), chips,
