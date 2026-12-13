@@ -1948,7 +1948,7 @@ function cardHtml(p) {
       <div class="card-body">
         <div class="card-colors-row">
           <div class="card-colors">${colors.slice(0,5).map(([n,h])=>`<span class="color-dot" style="background:${h}" title="${n}"></span>`).join('')}${colors.length>5?`<span class="color-more">+${colors.length-5}</span>`:''}</div>
-          <button class="wish-btn ${wishlistIds.has(p.id)?'active':''}" onclick="event.stopPropagation();toggleWishlist('${p.id}',this)">
+          <button class="wish-btn ${wishlistIds.has(p.id)?'active':''}" aria-label="Simpan ke wishlist" onclick="event.stopPropagation();toggleWishlist('${p.id}',this)">
             <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
           </button>
         </div>
