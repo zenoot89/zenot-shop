@@ -25,6 +25,7 @@
   .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;}
   .hero::after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.65));}
   .hero-text{position:relative;z-index:1;width:100%;padding:0 24px 28px;color:#fff;}
+  .hero-blur{display:none;}
   .logo-img{display:block;width:100%;height:auto;}
   .logo{font-size:56px;font-weight:500;margin:0;}
   .tagline{font-size:18px;font-weight:300;margin:14px 0 0;}
@@ -48,11 +49,14 @@
   /* Layar lebar (laptop/PC): foto diam di kiri, menu di kanan. Tampilan HP tidak terpengaruh. */
   @media (min-width:900px){
     .page{max-width:none;margin:0;}
-    /* Lebar bidang foto mengikuti bentuk foto 4:5 supaya hasil potong di Link Toko tampil utuh */
-    .hero{position:fixed;top:0;bottom:0;left:0;width:min(80vh,50%);aspect-ratio:auto;}
+    /* Bidang foto setengah layar. Foto tampil utuh; sisa kiri-kanan diisi versi buram foto yang sama. */
+    .hero{position:fixed;top:0;bottom:0;left:0;width:50%;aspect-ratio:auto;}
+    .hero-blur{display:block;position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px);}
+    .hero-img{inset:0 auto 0 50%;width:auto;transform:translateX(-50%);
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
     .hero-text{padding:0 64px 56px;}
     .logo-img{max-width:420px;}
-    nav,.social,footer{margin-left:min(80vh,50%);padding-left:clamp(40px,4.4vw,84px);padding-right:clamp(40px,3.6vw,68px);}
+    nav,.social,footer{margin-left:50%;padding-left:clamp(40px,4.4vw,84px);padding-right:clamp(40px,3.6vw,68px);}
     nav{padding-top:48px;}
     .item{padding:32px 0;}
     .label{font-size:clamp(32px,2.45vw,47px);}
@@ -139,7 +143,11 @@ async function render(){
   if (data.hero_url){
     const img = new Image();
     img.className = 'hero-img'; img.alt = 'Koleksi rajut Zenoot';
-    img.onload = () => document.getElementById('hero').prepend(img);
+    img.onload = () => {
+      const blur = img.cloneNode();
+      blur.className = 'hero-blur'; blur.alt = ''; // hanya tampil di layar lebar
+      document.getElementById('hero').prepend(blur, img);
+    };
     img.src = data.hero_url;
   }
 
@@ -152,7 +160,7 @@ async function render(){
     const from = /Instagram/i.test(ua0) ? 'instagram' : (/FBAN|FBAV|FB_IAB/i.test(ua0) ? 'facebook' : (/TikTok|musical_ly|Bytedance/i.test(ua0) ? 'tiktok' : 'bio'));
     let shopUrl = normalizeUrl(data.web_url);
     try { const u = new URL(shopUrl); if (!u.searchParams.has('ref') && !u.searchParams.has('utm_source')) u.searchParams.set('ref', from); shopUrl = u.toString(); } catch (_) {}
-    html += itemHTML({label:'Belanja di Website', sub:'Katalog lengkap Zenoot', href:shopUrl});
+    html += itemHTML({label:'Belanja di Website', sub:'Member baru dapat voucher gratis ongkir Rp25.000', href:shopUrl});
   }
 
   // 2. Marketplace — satu link per platform
