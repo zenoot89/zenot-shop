@@ -62,26 +62,12 @@
     .label{font-size:clamp(32px,2.45vw,47px);}
     .links a{font-size:20px;}
   }
-  /* Pas satu layar: foto mengisi sisa tinggi, sosmed menempel di bawah.
-     Di layar yang sangat pendek halaman tetap bisa digulir supaya menu tidak terpotong. */
-  .page{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;}
-  nav,.social{flex:0 0 auto;}
-  .social{padding-bottom:14px;}
-  @media (max-width:899px){
-    .hero{flex:1 1 0;aspect-ratio:auto;min-height:200px;}
-    .hero-text{padding-bottom:14px;}
-    .logo-img{width:62%;}
-    .tagline{font-size:14px;margin-top:6px;}
-    nav{padding-top:6px;}
-    .item{padding:clamp(6px,1.1dvh,12px) 0;}
-    .label{font-size:clamp(18px,2.8dvh,24px);}
-    .sub{font-size:12.5px;margin-top:2px;}
-    .links{margin-top:5px;gap:8px 24px;}
-    .links a{font-size:14px;padding-bottom:1px;}
-    .sub:has(+ .links){display:none;}
-    .arrow{width:22px;height:22px;}
-    .social{padding-top:10px;}
-    .social a{font-size:14px;}
+  /* HP: ukuran biasa dan bisa digulir, berhenti di deretan sosmed. */
+  .social{padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px));}
+  /* Laptop: pas satu layar, sosmed menempel di bawah. */
+  @media (min-width:900px){
+    .page{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;}
+    nav,.social{flex:0 0 auto;}
   }
   @media (min-width:900px){
     nav{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;padding-top:2vh;}
