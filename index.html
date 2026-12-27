@@ -774,7 +774,7 @@
     .bottom-nav-item.active{color:var(--accent)}
     .bottom-nav-item.active svg{stroke-width:2}
 
-    @media(max-width:768px){
+    @media(max-width:899px){
       .bottom-nav{display:block}
       body{padding-bottom:58px}
       .chat-fab{bottom:76px}
@@ -1038,6 +1038,37 @@
       .mega-photo{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center top;background:var(--surface)}
     }
     @keyframes mega-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+    /* ===== Menu bawah: sorotan kapsul abu tua ===== */
+    header .header-right{margin-left:auto}
+    .bottom-nav-inner{height:64px}
+    .bottom-nav-item,.bottom-nav-item.active{color:#4a4b52}
+    .bn-pill{position:relative;display:flex;align-items:center;justify-content:center;width:58px;height:32px;border-radius:999px;font-style:normal;transition:background .2s}
+    .bottom-nav-item.active .bn-pill{background:rgba(17,17,20,.1)}
+    .bottom-nav-item.active svg{fill:currentColor}
+    .bottom-nav-item.active svg .bn-cut{stroke:var(--surface);fill:none}
+    .bottom-nav-item.active span{font-weight:800}
+    .bn-pill .header-cart-count{top:-2px;right:8px}
+    @media(max-width:899px){
+      body{padding-bottom:64px}
+      .chat-fab,.toast{bottom:82px}
+      /* Keranjang dan Akun berhenti di atas menu bawah; saat checkout menu bawah tertutup seperti biasa */
+      body:has(#cart-drawer.open .cart-panel:not(.co-mode)) .bottom-nav,body:has(#side-panel.open[data-tab]) .bottom-nav{z-index:602}
+      body:has(#cart-drawer.open .cart-panel:not(.co-mode)) .cart-drawer,.side-panel[data-tab]{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+      .side-panel[data-tab]{width:100%;max-width:100%}
+      .cart-drawer .cart-panel{width:100%}
+    }
+    .akun-card,.akun-list{background:var(--bg);border-radius:16px;margin-bottom:16px}
+    .akun-card{padding:18px}
+    .akun-card p{margin-bottom:14px;line-height:1.5}
+    .akun-btns{display:flex;gap:10px}
+    .akun-btns button{flex:1;padding:13px;border-radius:12px;border:none;cursor:pointer;font:inherit;font-weight:700;background:rgba(17,17,20,.08);color:var(--ink)}
+    .akun-btns button:first-child{background:var(--cta);color:#fff}
+    .akun-list button{display:flex;justify-content:space-between;width:100%;padding:16px 18px;background:none;border:none;border-bottom:1px solid var(--border);cursor:pointer;font:inherit;font-size:15px;color:var(--ink);text-align:left}
+    .akun-list button:last-child{border-bottom:none}
+    .prod-tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
+    .prod-tabs button{flex:none;padding:9px 20px;border-radius:999px;border:none;cursor:pointer;font:inherit;font-size:14px;background:rgba(17,17,20,.07);color:var(--ink)}
+    .prod-tabs button.on{background:var(--cta);color:#fff}
+    #catalog-cats{display:none!important}
     .home-more{display:flex;justify-content:center;margin:32px 0 8px}
     @media(max-width:560px){.footer-grid{grid-template-columns:1fr 1fr;gap:28px 16px}.footer-brand-col,.footer-col-belanja,.footer-grid>.footer-col:last-child{grid-column:1/-1}}
     /* ===== PDP: foto varian ala Shopee + ukuran foto dan judul (paling akhir supaya menang urutan) ===== */
@@ -1104,14 +1135,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <header>
   <div class="header-inner">
-    <button class="hamburger-btn" onclick="toggleDrawer(true)" aria-label="Menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
     <nav class="head-nav" id="head-nav" aria-label="Kategori"></nav>
     <a href="#" class="logo logo-img" aria-label="Zenoot Knitwear" onclick="goHome();return false"><img src="img/zenoot-shop-logo-black.png" alt="Zenoot Knitwear" width="1000" height="235" decoding="async"></a>
     <div class="header-right">
       <button class="icon-btn head-desk" onclick="openWishlist()" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-8-4.9-8-11a4.4 4.4 0 018-2.5A4.4 4.4 0 0120 9c0 6.1-8 11-8 11z"/></svg></button>
-      <button class="icon-btn head-desk" onclick="openAccount()" aria-label="Akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg></button>
+      <button class="icon-btn head-desk" onclick="openAkunMenu()" aria-label="Akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg></button>
       <button class="icon-btn" id="header-cart-btn" onclick="openCart()" aria-label="Keranjang" style="position:relative">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
         <span class="header-cart-count hidden" id="header-cart-count">0</span>
@@ -1192,6 +1220,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <!-- CONTROLS (tersembunyi di awal, cuma muncul saat buyer klik "Semua Koleksi") -->
 <div class="controls" id="controls">
+  <div class="prod-tabs" id="prod-tabs"></div>
   <h2 class="catalog-heading" id="catalog-heading">Semua Produk</h2>
 </div>
 <!-- Baris jumlah produk (kiri) + kategori utama (kanan). Sticky: menempel di bawah header saat scroll. Harus anak langsung body supaya menempel sepanjang daftar produk. -->
@@ -1571,13 +1600,20 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <!-- BOTTOM TAB NAV (mobile) -->
 <nav class="bottom-nav">
   <div class="bottom-nav-inner">
-    <button class="bottom-nav-item active" id="bn-home" onclick="bottomNavGo('home',this)">
-      <svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+    <button class="bottom-nav-item active" data-tab="home" onclick="tabGo('home')">
+      <i class="bn-pill"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path class="bn-cut" d="M10 20v-5h4v5"/></svg></i>
       <span>Beranda</span>
     </button>
-    <div id="bottom-nav-genders" style="display:contents"></div>
-    <button class="bottom-nav-item" onclick="openAccount()">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+    <button class="bottom-nav-item" data-tab="produk" onclick="tabGo('produk')">
+      <i class="bn-pill"><svg viewBox="0 0 24 24"><path d="M9 4L3 7v6h3v7h12v-7h3V7l-6-3c-.5 1.5-1.6 2.2-3 2.2S9.500 5.500 9 4z"/><path class="bn-cut" d="M6 16.500h12"/></svg></i>
+      <span>Produk</span>
+    </button>
+    <button class="bottom-nav-item" data-tab="cart" onclick="tabGo('cart')">
+      <i class="bn-pill"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5z"/><path d="M9 10V7a3 3 0 016 0v3"/></svg><b class="header-cart-count hidden" id="bn-cart-count">0</b></i>
+      <span>Keranjang</span>
+    </button>
+    <button class="bottom-nav-item" data-tab="akun" onclick="tabGo('akun')">
+      <i class="bn-pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c.8-4.2 4-6 8-6s7.200 1.800 8 6z"/></svg></i>
       <span>Akun</span>
     </button>
   </div>
@@ -2031,12 +2067,9 @@ function setFilterGender(gender, category, el, skipHistory, catSlug) {
   activeFilter = category || 'all';
   document.querySelectorAll('.drawer-sub-item').forEach(t=>t.classList.remove('active'));
   if (el) el.classList.add('active');
-  document.querySelectorAll('.bottom-nav-item').forEach(b=>b.classList.remove('active'));
-  const bnId = gender === 'all' ? 'bn-home' : `bn-${gender}`;
-  const bnEl = document.getElementById(bnId);
-  if (bnEl) bnEl.classList.add('active');
   // Update URL hash
   updateView();
+  syncNav();
   if (!skipHistory) {
     let hash = catalogAll && (!gender || gender === 'all') && (!category || category === 'all') ? 'semua' : '';
     if (gender && gender !== 'all') {
@@ -2109,6 +2142,54 @@ function leavesWithProducts(gKey) {
   return categoryLeavesForGender(gKey).filter(c =>
     products.some(p => (p.gender || '').toLowerCase() === gKey && (p.category || '').toLowerCase() === c.name.toLowerCase()));
 }
+// ===================== MENU BAWAH, TAB PRODUK, MENU AKUN =====================
+function syncNav() {
+  const panel = document.getElementById('side-panel');
+  const tab = document.getElementById('cart-drawer')?.classList.contains('open') ? 'cart'
+    : panel?.classList.contains('open') && panel.dataset.tab ? 'akun'
+    : document.body.classList.contains('view-catalog') ? 'produk' : 'home';
+  document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('#prod-tabs button').forEach(b => b.classList.toggle('on', b.dataset.g === activeGender));
+}
+function tabGo(tab) {
+  closeCart();
+  if (document.getElementById('side-panel').classList.contains('open')) closeSidePanel();
+  if (tab === 'home') goHome();
+  else if (tab === 'produk') goAllProducts();
+  else if (tab === 'cart') openCart();
+  else openAkunMenu();
+  syncNav();
+}
+function openAkunMenu() {
+  const card = buyerUser
+    ? `<p>${chatEsc(buyerUser.email || '')}</p><div class="akun-btns"><button onclick="renderAccountDetail()">Profil &amp; Alamat</button></div>`
+    : `<p>Masuk untuk menyimpan alamat, voucher, dan wishlist.</p><div class="akun-btns"><button onclick="showAccountTab('masuk')">Masuk</button><button onclick="showAccountTab('daftar')">Daftar</button></div>`;
+  const row = (fn, label) => `<button onclick="${fn}()">${label}<span>›</span></button>`;
+  openSidePanel('Akun', `<div class="akun-card">${card}</div><div class="akun-list">${row('openMyOrders', 'Pesanan Saya')}${row('openVoucherSaya', 'Voucher Saya')}${row('openWishlist', 'Wishlist')}${row('openAdminWhatsApp', 'Hubungi Admin')}</div>`);
+  document.getElementById('side-panel').dataset.tab = 'akun';
+  syncNav();
+}
+function renderProdTabs() {
+  const box = document.getElementById('prod-tabs');
+  if (!box) return;
+  const genders = sortByGenderOrder(allCategories.filter(c => !c.parent_id)).map(c => c.name.toLowerCase()).filter(g => leavesWithProducts(g).length);
+  box.innerHTML = ['all', ...genders].map(g => `<button type="button" data-g="${chatEsc(g)}">${g === 'all' ? 'Semua' : chatEsc(capitalize(g))}</button>`).join('');
+  box.onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    catalogAll = b.dataset.g === 'all';
+    setFilterGender(b.dataset.g, 'all');
+  };
+  syncNav();
+}
+['cart-drawer', 'side-panel'].forEach(id => {
+  // skrip ini bisa jalan sebelum elemennya ada, jadi pasang setelah halaman siap
+  document.addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById(id);
+    if (el) new MutationObserver(syncNav).observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+});
+
 // ===================== MENU HEADER (laptop) =====================
 const HEAD_GENDERS = ['pria', 'wanita']; // tambahkan 'anak' di sini kalau sudah siap
 let megaGender = '', megaTimer = null;
@@ -2177,6 +2258,7 @@ function closeMega() {
 
 function renderDrawerSubs() {
   renderHeadNav();
+  renderProdTabs();
   allCategories.filter(c => !c.parent_id).forEach(top => {
     const gKey = top.name.toLowerCase();
     const el = document.getElementById(`drawer-sub-${gKey}`);
@@ -2229,6 +2311,7 @@ function openSidePanel(title, bodyHtml) {
   document.getElementById('side-panel-title').textContent = title;
   const accBtn = document.getElementById('side-panel-acc'); if (accBtn) accBtn.style.display = 'none';   // ikon akun hanya untuk Akun Saya
   document.getElementById('side-panel-body').innerHTML = bodyHtml;
+  delete document.getElementById('side-panel').dataset.tab; // hanya menu Akun yang menyisakan menu bawah
   document.getElementById('side-panel').classList.add('open');
   document.getElementById('panel-scrim').classList.add('open');
 }
@@ -4301,6 +4384,8 @@ function updateCartUI() {
   document.getElementById('cart-count').classList.toggle('hidden', count===0);
   document.getElementById('header-cart-count').textContent = count;
   document.getElementById('header-cart-count').classList.toggle('hidden', count===0);
+  document.getElementById('bn-cart-count').textContent = count;
+  document.getElementById('bn-cart-count').classList.toggle('hidden', count===0);
   document.getElementById('cart-total').textContent = fRp(total);
   document.getElementById('subtotal-val').textContent = fRp(subtotal);
   updateCheckoutButton(total);
