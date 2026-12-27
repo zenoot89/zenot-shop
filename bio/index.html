@@ -48,10 +48,11 @@
   /* Layar lebar (laptop/PC): foto diam di kiri, menu di kanan. Tampilan HP tidak terpengaruh. */
   @media (min-width:900px){
     .page{max-width:none;margin:0;}
-    .hero{position:fixed;top:0;bottom:0;left:0;width:50%;aspect-ratio:auto;}
+    /* Lebar bidang foto mengikuti bentuk foto 4:5 supaya hasil potong di Link Toko tampil utuh */
+    .hero{position:fixed;top:0;bottom:0;left:0;width:min(80vh,50%);aspect-ratio:auto;}
     .hero-text{padding:0 64px 56px;}
     .logo-img{max-width:420px;}
-    nav,.social,footer{margin-left:50%;padding-left:clamp(40px,4.4vw,84px);padding-right:clamp(40px,3.6vw,68px);}
+    nav,.social,footer{margin-left:min(80vh,50%);padding-left:clamp(40px,4.4vw,84px);padding-right:clamp(40px,3.6vw,68px);}
     nav{padding-top:48px;}
     .item{padding:32px 0;}
     .label{font-size:clamp(32px,2.45vw,47px);}
