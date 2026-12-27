@@ -1069,6 +1069,40 @@
     .prod-tabs button{flex:none;padding:9px 20px;border-radius:999px;border:none;cursor:pointer;font:inherit;font-size:14px;background:rgba(17,17,20,.07);color:var(--ink)}
     .prod-tabs button.on{background:var(--cta);color:#fff}
     #catalog-cats{display:none!important}
+    /* ===== HP: beranda foto penuh + kartu kategori ===== */
+    .m-hero,.prod-mode,.cat-cards{display:none}
+    @media(max-width:899px){
+      .m-hero{display:block;position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px - env(safe-area-inset-bottom,0px));min-height:480px;background:#292A31;overflow:hidden;color:#fff}
+      #m-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+      #m-hero-img:not([src]){display:none}
+      .m-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),transparent 22%,transparent 45%,rgba(0,0,0,.72))}
+      .m-top,.m-copy{position:absolute;left:0;right:0;z-index:1;padding:0 24px}
+      .m-top{top:18px;display:flex;justify-content:space-between;align-items:center}
+      .m-top img{height:28px;filter:brightness(0) invert(1)}
+      .m-top button{background:none;border:none;color:#fff;padding:6px}
+      .m-top svg{width:26px;height:26px}
+      .m-copy{bottom:24px}
+      .m-copy h2{font-size:34px;font-weight:300;line-height:1.15;margin-bottom:18px}
+      .m-copy button{background:#F1F1F3;color:#111114;border:none;border-radius:999px;padding:15px 26px;font:inherit;font-weight:700}
+      .m-copy p{text-align:center;margin-top:28px;font-size:13px;opacity:.85}
+      .m-copy p b{display:block;font-size:15px}
+      .m-hero{margin:0 calc(50% - 50vw)}
+      body.view-home:not(.m-past) .chat-fab{display:none}
+      body.view-home #home-hero,body.view-home #home-cat-head,body.view-home #home-genders{display:none}
+      body.view-home .home-view{padding-top:0}
+      body.view-home header{position:fixed;left:0;right:0;transform:translateY(-100%);transition:transform .25s}
+      body.view-home.m-past header{transform:none}
+      body.view-catalog .prod-mode{display:flex;background:rgba(17,17,20,.07);border-radius:14px;padding:4px;margin-bottom:14px}
+      .prod-mode button{flex:1;padding:11px;border:none;background:none;border-radius:11px;font:inherit;font-weight:700;font-size:14px;color:var(--ink)}
+      .prod-mode button.on{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+      body.view-catalog.cat-mode .cat-cards{display:grid;gap:12px;padding-bottom:20px}
+      body.cat-mode.view-catalog :is(#catalog-heading,#catalog-bar,#catalog-count,.product-grid,#product-grid){display:none!important}
+      .cat-card{display:flex;justify-content:space-between;height:150px;border:none;border-radius:18px;background:var(--surface);overflow:hidden;text-align:left;font:inherit;color:var(--ink);padding:0}
+      .cat-card span{align-self:center;padding-left:22px}
+      .cat-card small{display:block;font-size:11px;letter-spacing:.14em;color:var(--muted)}
+      .cat-card strong{display:block;font-size:26px;font-weight:400;margin:4px 0}
+      .cat-card img{width:42%;height:100%;object-fit:cover;object-position:center top}
+    }
     .home-more{display:flex;justify-content:center;margin:32px 0 8px}
     @media(max-width:560px){.footer-grid{grid-template-columns:1fr 1fr;gap:28px 16px}.footer-brand-col,.footer-col-belanja,.footer-grid>.footer-col:last-child{grid-column:1/-1}}
     /* ===== PDP: foto varian ala Shopee + ukuran foto dan judul (paling akhir supaya menang urutan) ===== */
@@ -1200,6 +1234,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <!-- BERANDA -->
 <section class="home-view" id="home-view">
+  <div class="m-hero" id="m-hero">
+    <img id="m-hero-img" alt="Koleksi rajut Zenoot">
+    <div class="m-top"><img src="img/zenoot-shop-logo-black.png" alt="Zenoot"><button type="button" aria-label="Cari produk" onclick="goAllProducts();setTimeout(()=>document.getElementById('search-input').focus(),50)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button></div>
+    <div class="m-copy"><h2 id="m-hero-title">Playful Knitwear, Everyday Confidence</h2><button type="button" onclick="goAllProducts()">Belanja Koleksi &rarr;</button><p><b>Member baru</b>Voucher gratis ongkir Rp25.000</p></div>
+  </div>
   <div class="home-hero" id="home-hero"><div class="loading-state">Memuat...</div></div>
   <div class="home-sec-head home-cat-head" id="home-cat-head" hidden><h2>Kategori</h2></div>
   <div class="home-genders" id="home-genders"></div>
@@ -1220,7 +1259,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <!-- CONTROLS (tersembunyi di awal, cuma muncul saat buyer klik "Semua Koleksi") -->
 <div class="controls" id="controls">
+  <div class="prod-mode" id="prod-mode"><button type="button" class="on" data-m="all" onclick="setProdMode('all')">Semua Produk</button><button type="button" data-m="cat" onclick="setProdMode('cat')">Kategori</button></div>
   <div class="prod-tabs" id="prod-tabs"></div>
+  <div class="cat-cards" id="cat-cards"></div>
   <h2 class="catalog-heading" id="catalog-heading">Semua Produk</h2>
 </div>
 <!-- Baris jumlah produk (kiri) + kategori utama (kanan). Sticky: menempel di bawah header saat scroll. Harus anak langsung body supaya menempel sepanjang daftar produk. -->
@@ -1819,6 +1860,7 @@ async function loadProducts() {
   const { data, error } = await sb.from('products').select('*, variants(*)').eq('is_active', true).order('created_at', {ascending: false});
   if (error) { console.error(error); return; }
   products = data || [];
+  loadHomeHero();
   renderProducts();
   renderHome();
   renderDrawerSubs();
@@ -2150,6 +2192,7 @@ function syncNav() {
     : document.body.classList.contains('view-catalog') ? 'produk' : 'home';
   document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('#prod-tabs button').forEach(b => b.classList.toggle('on', b.dataset.g === activeGender));
+  renderCatCards();
 }
 function tabGo(tab) {
   closeCart();
@@ -2189,6 +2232,42 @@ function renderProdTabs() {
     if (el) new MutationObserver(syncNav).observe(el, { attributes: true, attributeFilter: ['class'] });
   });
 });
+
+// ===================== BERANDA HP & KARTU KATEGORI =====================
+let prodMode = 'all';
+function setProdMode(m) {
+  prodMode = m;
+  document.body.classList.toggle('cat-mode', m === 'cat');
+  document.querySelectorAll('#prod-mode button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  renderCatCards();
+}
+function renderCatCards() {
+  const box = document.getElementById('cat-cards');
+  if (!box || prodMode !== 'cat') return;
+  const genders = sortByGenderOrder(allCategories.filter(c => !c.parent_id)).map(c => c.name.toLowerCase())
+    .filter(g => activeGender === 'all' || g === activeGender);
+  box.innerHTML = genders.flatMap(g => leavesWithProducts(g).map(c => {
+    const list = products.filter(p => (p.gender || '').toLowerCase() === g && (p.category || '').toLowerCase() === c.name.toLowerCase());
+    return `<button type="button" class="cat-card" data-g="${chatEsc(g)}" data-c="${chatEsc(c.name)}"><span><small>${list.length} PRODUK</small><strong>${chatEsc(c.name)}</strong><small>${chatEsc(capitalize(g))}</small></span><img src="${chatEsc(catPhoto(g, c.name))}" alt="" loading="lazy"></button>`;
+  })).join('');
+  box.onclick = e => {
+    const b = e.target.closest('.cat-card');
+    if (!b) return;
+    setProdMode('all');
+    setFilterGender(b.dataset.g, b.dataset.c);
+    window.scrollTo({ top: 0 });
+  };
+}
+// Foto & judul beranda diatur di Seller Center > Link Toko. Kalau belum diisi, dipakai foto produk pertama.
+async function loadHomeHero() {
+  const img = document.getElementById('m-hero-img');
+  let data = null;
+  try { ({ data } = await sb.from('bio_links').select('home_hero_url,home_title').eq('id', 1).maybeSingle()); } catch (_) {}
+  if (data?.home_title) document.getElementById('m-hero-title').textContent = data.home_title;
+  const src = data?.home_hero_url || (products.find(p => p.image_url) || {}).image_url;
+  if (src) img.src = src;
+}
+window.addEventListener('scroll', () => document.body.classList.toggle('m-past', window.scrollY > window.innerHeight * .65), { passive: true });
 
 // ===================== MENU HEADER (laptop) =====================
 const HEAD_GENDERS = ['pria', 'wanita']; // tambahkan 'anak' di sini kalau sudah siap
