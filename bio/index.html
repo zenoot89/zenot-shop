@@ -62,6 +62,36 @@
     .label{font-size:clamp(32px,2.45vw,47px);}
     .links a{font-size:20px;}
   }
+  /* Pas satu layar: foto mengisi sisa tinggi, sosmed menempel di bawah.
+     Di layar yang sangat pendek halaman tetap bisa digulir supaya menu tidak terpotong. */
+  .page{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;}
+  nav,.social{flex:0 0 auto;}
+  .social{padding-bottom:14px;}
+  @media (max-width:899px){
+    .hero{flex:1 1 0;aspect-ratio:auto;min-height:200px;}
+    .hero-text{padding-bottom:14px;}
+    .logo-img{width:62%;}
+    .tagline{font-size:14px;margin-top:6px;}
+    nav{padding-top:6px;}
+    .item{padding:clamp(6px,1.1dvh,12px) 0;}
+    .label{font-size:clamp(18px,2.8dvh,24px);}
+    .sub{font-size:12.5px;margin-top:2px;}
+    .links{margin-top:5px;gap:8px 24px;}
+    .links a{font-size:14px;padding-bottom:1px;}
+    .sub:has(+ .links){display:none;}
+    .arrow{width:22px;height:22px;}
+    .social{padding-top:10px;}
+    .social a{font-size:14px;}
+  }
+  @media (min-width:900px){
+    nav{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;padding-top:2vh;}
+    .item{padding:0;}
+    .label{font-size:clamp(24px,min(2.45vw,5.2vh),47px);}
+    .sub{margin-top:4px;}
+    .links{margin-top:1.2vh;}
+    .links a{font-size:clamp(15px,2.2vh,20px);}
+    .social{padding-top:1vh;padding-bottom:3vh;}
+  }
 </style>
 <!-- Google tag (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7FWQWZXVM5"></script>
@@ -99,7 +129,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
     <div class="social" id="socialRow"></div>
 
-    <footer><p><a href="https://zenoot.web.id">zenoot.web.id</a></p></footer>
   </div>
 
 <script>
