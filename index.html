@@ -1018,6 +1018,26 @@
     .hs-wa{flex-shrink:0;width:44px;height:44px;border-radius:50%;border:none;background:rgba(17,17,20,.07);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
     .hs-wa svg{width:22px;height:22px}
     .hs-wa:hover{background:var(--ink);color:var(--bg)}
+    /* ===== Menu Pria · Wanita + panel kategori (laptop/PC; HP tetap pakai menu ☰) ===== */
+    .head-nav,.head-desk,.mega{display:none}
+    @media(min-width:900px){
+      header .header-inner{max-width:none;padding:0 40px;justify-content:flex-start;gap:28px}
+      .head-nav{display:flex;align-self:stretch;gap:28px}
+      .head-nav button{background:none;border:none;border-bottom:2px solid transparent;border-top:2px solid transparent;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+      .head-nav button:hover,.head-nav button.on{color:var(--ink);border-bottom-color:var(--ink)}
+      header .header-right{margin-left:auto}
+      .head-desk{display:flex}
+      .mega:not([hidden]){display:grid;grid-template-columns:1fr minmax(260px,26vw);position:absolute;left:0;right:0;top:56px;height:min(460px,calc(100vh - 80px));background:var(--bg);border-top:1px solid var(--border);box-shadow:0 18px 30px rgba(17,17,20,.12);animation:mega-in .22s ease}
+      .mega-body{padding:36px 40px;overflow:auto}
+      .mega-head{display:flex;justify-content:space-between;gap:20px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:28px}
+      .mega-head a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:6px}
+      .mega-links{display:grid;grid-template-columns:repeat(2,max-content);column-gap:120px;row-gap:12px;justify-content:start}
+      .mega-links a{font-size:clamp(24px,2.3vw,38px);font-weight:400;line-height:1.25;text-decoration:none;color:var(--ink);transition:opacity .2s}
+      .mega-links:hover a,.mega-links:focus-within a{opacity:.28}
+      .mega-links a:hover,.mega-links a:focus-visible{opacity:1}
+      .mega-photo{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center top;background:var(--surface)}
+    }
+    @keyframes mega-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
     .home-more{display:flex;justify-content:center;margin:32px 0 8px}
     @media(max-width:560px){.footer-grid{grid-template-columns:1fr 1fr;gap:28px 16px}.footer-brand-col,.footer-col-belanja,.footer-grid>.footer-col:last-child{grid-column:1/-1}}
     /* ===== PDP: foto varian ala Shopee + ukuran foto dan judul (paling akhir supaya menang urutan) ===== */
@@ -1087,8 +1107,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <button class="hamburger-btn" onclick="toggleDrawer(true)" aria-label="Menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
+    <nav class="head-nav" id="head-nav" aria-label="Kategori"></nav>
     <a href="#" class="logo logo-img" aria-label="Zenoot Knitwear" onclick="goHome();return false"><img src="img/zenoot-shop-logo-black.png" alt="Zenoot Knitwear" width="1000" height="235" decoding="async"></a>
     <div class="header-right">
+      <button class="icon-btn head-desk" onclick="openWishlist()" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-8-4.9-8-11a4.4 4.4 0 018-2.5A4.4 4.4 0 0120 9c0 6.1-8 11-8 11z"/></svg></button>
+      <button class="icon-btn head-desk" onclick="openAccount()" aria-label="Akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg></button>
       <button class="icon-btn" id="header-cart-btn" onclick="openCart()" aria-label="Keranjang" style="position:relative">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
         <span class="header-cart-count hidden" id="header-cart-count">0</span>
@@ -1104,6 +1127,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.5.05-1.15.07-1.85-.12-.43-.13-.98-.32-1.68-.62-2.96-1.28-4.9-4.27-5.05-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.52.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.32.38-.45.5-.15.15-.3.3-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.08 1.32 2.38 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.82 2.02.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg>
     </button>
   </div>
+  <div class="mega" id="mega" hidden></div>
 </header>
 
 <!-- MENU DRAWER -->
@@ -2085,7 +2109,74 @@ function leavesWithProducts(gKey) {
   return categoryLeavesForGender(gKey).filter(c =>
     products.some(p => (p.gender || '').toLowerCase() === gKey && (p.category || '').toLowerCase() === c.name.toLowerCase()));
 }
+// ===================== MENU HEADER (laptop) =====================
+const HEAD_GENDERS = ['pria', 'wanita']; // tambahkan 'anak' di sini kalau sudah siap
+let megaGender = '', megaTimer = null;
+
+function renderHeadNav() {
+  const nav = document.getElementById('head-nav');
+  if (!nav) return;
+  nav.innerHTML = HEAD_GENDERS.filter(g => leavesWithProducts(g).length)
+    .map(g => `<button type="button" data-g="${g}" aria-expanded="false">${capitalize(g)}</button>`).join('');
+  closeMega();
+}
+function catPhoto(g, cat) {
+  const p = products.find(p => p.image_url && (p.gender || '').toLowerCase() === g && (!cat || (p.category || '').toLowerCase() === cat.toLowerCase()));
+  return p ? p.image_url : '';
+}
+function openMega(g) {
+  clearTimeout(megaTimer);
+  if (megaGender === g) return;
+  megaGender = g;
+  const box = document.getElementById('mega');
+  const link = (cat, label) => `<a href="/kategori/${katSlug(cat, g)}/" data-cat="${chatEsc(cat)}">${chatEsc(label)}</a>`;
+  box.innerHTML = `<div class="mega-body"><div class="mega-head"><span>Kategori ${capitalize(g)}</span>${link('', 'Lihat semua ' + g)}</div>
+    <div class="mega-links">${leavesWithProducts(g).map(c => link(c.name, c.name)).join('')}</div></div>
+    <img class="mega-photo" id="mega-photo" src="${chatEsc(catPhoto(g))}" alt="">`;
+  box.hidden = false;
+  document.querySelectorAll('#head-nav button').forEach(b => { const on = b.dataset.g === g; b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); });
+}
+function closeMega() {
+  clearTimeout(megaTimer);
+  megaGender = '';
+  const box = document.getElementById('mega');
+  if (box) box.hidden = true;
+  document.querySelectorAll('#head-nav button').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-expanded', false); });
+}
+(function initHeadNav() {
+  const header = document.querySelector('header'), nav = document.getElementById('head-nav'), box = document.getElementById('mega');
+  if (!header || !nav || !box) return;
+  const go = (g, cat) => {
+    closeMega();
+    catalogAll = false;
+    const si = document.getElementById('search-input'); if (si) si.value = '';
+    setFilterGender(g, cat || 'all');
+    window.scrollTo({ top: 0 });
+  };
+  nav.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') openMega(b.dataset.g); });
+  // Layar sentuh: ketukan pertama membuka panel, ketukan kedua membuka semua produk gender itu
+  nav.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; megaGender === b.dataset.g ? go(b.dataset.g) : openMega(b.dataset.g); });
+  const peek = e => {
+    const a = e.target.closest('.mega-links a'), img = document.getElementById('mega-photo');
+    if (a && img) { const src = catPhoto(megaGender, a.dataset.cat); if (src && img.getAttribute('src') !== src) img.src = src; }
+  };
+  box.addEventListener('pointerover', peek);
+  box.addEventListener('focusin', peek);
+  box.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a || catModClick(e)) return;
+    e.preventDefault();
+    go(megaGender, a.dataset.cat);
+  });
+  header.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') megaTimer = setTimeout(closeMega, 180); });
+  header.addEventListener('pointerenter', () => clearTimeout(megaTimer));
+  header.querySelector('.header-right').addEventListener('pointerenter', closeMega);
+  document.addEventListener('click', e => { if (megaGender && !header.contains(e.target)) closeMega(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMega(); });
+})();
+
 function renderDrawerSubs() {
+  renderHeadNav();
   allCategories.filter(c => !c.parent_id).forEach(top => {
     const gKey = top.name.toLowerCase();
     const el = document.getElementById(`drawer-sub-${gKey}`);
