@@ -45,6 +45,18 @@
   footer{padding:40px 24px 32px;font-size:13px;}
   footer a{color:#555;text-decoration:none;}
   .msg{font-size:14px;padding:24px 0;margin:0;}
+  /* Layar lebar (laptop/PC): foto diam di kiri, menu di kanan. Tampilan HP tidak terpengaruh. */
+  @media (min-width:900px){
+    .page{max-width:none;margin:0;}
+    .hero{position:fixed;top:0;bottom:0;left:0;width:50%;aspect-ratio:auto;}
+    .hero-text{padding:0 64px 56px;}
+    .logo-img{max-width:420px;}
+    nav,.social,footer{margin-left:50%;padding-left:clamp(40px,4.4vw,84px);padding-right:clamp(40px,3.6vw,68px);}
+    nav{padding-top:48px;}
+    .item{padding:32px 0;}
+    .label{font-size:clamp(32px,2.45vw,47px);}
+    .links a{font-size:20px;}
+  }
 </style>
 <!-- Google tag (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7FWQWZXVM5"></script>
