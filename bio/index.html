@@ -72,7 +72,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <header class="hero" id="hero">
       <div class="hero-text">
         <img class="logo-img" src="../img/zenoot-shop-logo-black.png" alt="Zenoot Knitwear" width="1000" height="235" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'logo',textContent:'zenoot'}))">
-        <p class="tagline">Rajutan Bandung untuk sekeluarga.</p>
+        <p class="tagline" id="tagline">Rajutan Bandung untuk sekeluarga.</p>
       </div>
     </header>
 
@@ -120,6 +120,8 @@ async function render(){
     nav.innerHTML = `<p class="msg">Link belum tersedia.</p>`;
     return;
   }
+
+  if (data.tagline) document.getElementById('tagline').textContent = data.tagline;
 
   if (data.hero_url){
     const img = new Image();
