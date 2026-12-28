@@ -1129,6 +1129,44 @@
       .m-store dt{width:80px;flex:none;color:var(--muted)}
       .m-store a{display:block;text-align:center;background:var(--cta);color:#fff;border-radius:999px;padding:15px;font-weight:700;text-decoration:none;margin-top:8px}
     }
+    /* ===== Beranda laptop ===== */
+    .d-home{display:none}
+    @media(min-width:900px){
+      body{overflow-x:clip}
+      .d-home{display:block;margin:0 calc(50% - 50vw)}
+      body.view-home .home-view{padding-top:0}
+      body.view-home :is(#home-hero,#home-cat-head,#home-genders,#home-sec-new,#home-sec-disc,#home-sec-all,.home-more){display:none!important}
+      body.view-home header{position:fixed;left:0;right:0;transition:background .25s}
+      body.view-home .header-search{display:none}
+      body.view-home:not(.d-past) header:not(:has(.mega:not([hidden]))){background:transparent;border-color:transparent}
+      body.view-home:not(.d-past) header:not(:has(.mega:not([hidden]))) .header-inner :is(.head-nav button,.icon-btn,.icon-btn svg){color:#fff!important}
+      body.view-home:not(.d-past) header:not(:has(.mega:not([hidden]))) .logo img{filter:brightness(0) invert(1)}
+      body.view-home:not(.d-past) header:not(:has(.mega:not([hidden]))) .header-inner .icon-btn svg{stroke:#fff!important}
+      body.view-home .head-nav button[data-home]{border-bottom-color:currentColor}
+      .d-hero{position:relative;height:100vh;min-height:520px;background:#292A31;color:#fff;overflow:hidden}
+      /* Foto tegak dari HP: tampil utuh di kanan, sisanya versi buram foto yang sama */
+      .d-hero img{position:absolute}
+      .d-hero .d-blur{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(36px);transform:scale(5);transform-origin:left top}
+      .d-hero .d-photo{top:0;right:8%;height:100%;width:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+      .d-hero img:not([src]){display:none}
+      .d-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent 60%),linear-gradient(rgba(0,0,0,.45),transparent 25%)}
+      .d-hero div{position:absolute;z-index:1;left:64px;bottom:14vh;max-width:620px}
+      .d-hero h2{font-size:clamp(40px,4.6vw,76px);font-weight:300;line-height:1.1;margin-bottom:32px}
+      .d-hero button{background:#F1F1F3;color:#111114;border:none;border-radius:999px;padding:18px 34px;font:inherit;font-weight:700;cursor:pointer}
+      .d-sec{padding:88px 64px 0}
+      .d-sec.rv{opacity:0;transform:translateY(48px);transition:opacity .8s ease,transform .8s ease}
+      .d-sec.rv.in{opacity:1;transform:none}
+      .d-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:28px}
+      .d-cats{display:flex;flex-wrap:wrap;gap:20px 56px}
+      .d-cats button{display:flex;align-items:center;gap:22px;background:none;border:none;padding:0;cursor:pointer;font:inherit;color:var(--ink);transition:opacity .25s}
+      .d-cats img{width:64px;height:84px;object-fit:cover;object-position:center top}
+      .d-cats span{font-size:clamp(36px,4.6vw,80px);font-weight:300;letter-spacing:-.02em}
+      .d-cats sup{font-size:13px;letter-spacing:.1em;margin-left:8px;color:var(--muted)}
+      .d-cats:hover button,.d-cats:focus-within button{opacity:.22}
+      .d-cats button:hover,.d-cats button:focus-visible{opacity:1}
+      #d-featured{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+      button.d-all{display:flex;justify-content:space-between;width:100%;background:none;border:none;cursor:pointer;font:inherit;color:var(--ink);font-size:clamp(40px,4.8vw,84px);font-weight:300;padding-bottom:88px}
+    }
     .home-more{display:flex;justify-content:center;margin:32px 0 8px}
     @media(max-width:560px){.footer-grid{grid-template-columns:1fr 1fr;gap:28px 16px}.footer-brand-col,.footer-col-belanja,.footer-grid>.footer-col:last-child{grid-column:1/-1}}
     /* ===== PDP: foto varian ala Shopee + ukuran foto dan judul (paling akhir supaya menang urutan) ===== */
@@ -1198,6 +1236,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <nav class="head-nav" id="head-nav" aria-label="Kategori"></nav>
     <a href="#" class="logo logo-img" aria-label="Zenoot Knitwear" onclick="goHome();return false"><img src="img/zenoot-shop-logo-black.png" alt="Zenoot Knitwear" width="1000" height="235" decoding="async"></a>
     <div class="header-right">
+      <button class="icon-btn head-desk" onclick="goAllProducts();setTimeout(()=>document.getElementById('search-input').focus(),60)" aria-label="Cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       <button class="icon-btn head-desk" onclick="openWishlist()" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-8-4.9-8-11a4.4 4.4 0 018-2.5A4.4 4.4 0 0120 9c0 6.1-8 11-8 11z"/></svg></button>
       <button class="icon-btn head-desk" onclick="openAkunMenu()" aria-label="Akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg></button>
       <button class="icon-btn" id="header-cart-btn" onclick="openCart()" aria-label="Keranjang" style="position:relative">
@@ -1271,6 +1310,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="m-head"><h3 class="m-title">Produk Unggulan</h3><button type="button" onclick="goAllProducts()">Lihat Semua</button></div>
     <div class="home-grid" id="m-featured"></div>
     <div class="m-store" id="m-store" hidden></div>
+  </div>
+  <div class="d-home">
+    <div class="d-hero"><img class="d-blur" id="d-hero-blur" alt=""><img class="d-photo" id="d-hero-img" alt="Koleksi rajut Zenoot"><div><h2 id="d-hero-title">Playful Knitwear, Everyday Confidence</h2><button type="button" onclick="goAllProducts()">Lihat Semua Produk &rarr;</button></div></div>
+    <section class="d-sec"><p class="d-label">Belanja / Per Kategori</p><div class="d-cats" id="d-cats"></div></section>
+    <section class="d-sec"><p class="d-label">Pilihan / Produk Unggulan</p><div class="home-grid" id="d-featured"></div></section>
+    <button type="button" class="d-all d-sec" onclick="goAllProducts()"><span>Lihat semua knitwear</span><span>&rarr;</span></button>
   </div>
   <div class="home-hero" id="home-hero"><div class="loading-state">Memuat...</div></div>
   <div class="home-sec-head home-cat-head" id="home-cat-head" hidden><h2>Kategori</h2></div>
@@ -2307,7 +2352,29 @@ function renderMHome() {
     window.scrollTo({ top: 0 });
   };
   grid.innerHTML = products.slice(0, 6).map(p => cardHtml(p)).join('');
+  renderDHome();
 }
+function renderDHome() {
+  const box = document.getElementById('d-cats');
+  if (!box) return;
+  const genders = sortByGenderOrder(allCategories.filter(c => !c.parent_id)).map(c => c.name.toLowerCase());
+  box.innerHTML = genders.flatMap(g => leavesWithProducts(g).map(c => `<button type="button" data-g="${chatEsc(g)}" data-c="${chatEsc(c.name)}"><img src="${chatEsc(catPhoto(g, c.name))}" alt="" loading="lazy"><span>${chatEsc(c.name)}<sup>${chatEsc(capitalize(g))}</sup></span></button>`)).join('');
+  box.onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    catalogAll = false;
+    setFilterGender(b.dataset.g, b.dataset.c);
+    window.scrollTo({ top: 0 });
+  };
+  document.getElementById('d-featured').innerHTML = products.slice(0, 5).map(p => cardHtml(p)).join('');
+}
+// Muncul halus saat digulir. Tanpa dukungan browser, semua bagian tetap tampil biasa.
+if ('IntersectionObserver' in window) document.addEventListener('DOMContentLoaded', () => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.d-sec').forEach(el => { el.classList.add('rv'); io.observe(el); });
+});
+window.addEventListener('scroll', () => document.body.classList.toggle('d-past', window.scrollY > 40), { passive: true });
+
 function renderStore(d) {
   const box = document.getElementById('m-store');
   if (!box || !d || (!d.alamat_text && !d.home_store_url)) return;
@@ -2323,6 +2390,9 @@ async function loadHomeHero() {
   let data = null;
   try { ({ data } = await sb.from('bio_links').select('*').eq('id', 1).maybeSingle()); } catch (_) {}
   renderStore(data);
+  if (data?.home_title) document.getElementById('d-hero-title').textContent = data.home_title;
+  const wide = data?.home_hero_url || (products.find(p => p.image_url) || {}).image_url;
+  if (wide) document.getElementById('d-hero-img').src = document.getElementById('d-hero-blur').src = wide;
   if (data?.home_title) document.getElementById('m-hero-title').textContent = data.home_title;
   const src = data?.home_hero_url || (products.find(p => p.image_url) || {}).image_url;
   if (src) img.src = src;
@@ -2336,7 +2406,7 @@ let megaGender = '', megaTimer = null;
 function renderHeadNav() {
   const nav = document.getElementById('head-nav');
   if (!nav) return;
-  nav.innerHTML = HEAD_GENDERS.filter(g => leavesWithProducts(g).length)
+  nav.innerHTML = '<button type="button" data-home>Beranda</button>' + HEAD_GENDERS.filter(g => leavesWithProducts(g).length)
     .map(g => `<button type="button" data-g="${g}" aria-expanded="false">${capitalize(g)}</button>`).join('');
   closeMega();
 }
@@ -2373,9 +2443,9 @@ function closeMega() {
     setFilterGender(g, cat || 'all');
     window.scrollTo({ top: 0 });
   };
-  nav.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') openMega(b.dataset.g); });
+  nav.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && e.pointerType === 'mouse') b.dataset.g ? openMega(b.dataset.g) : closeMega(); });
   // Layar sentuh: ketukan pertama membuka panel, ketukan kedua membuka semua produk gender itu
-  nav.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; megaGender === b.dataset.g ? go(b.dataset.g) : openMega(b.dataset.g); });
+  nav.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (!b.dataset.g) { closeMega(); goHome(); window.scrollTo({ top: 0 }); return; } megaGender === b.dataset.g ? go(b.dataset.g) : openMega(b.dataset.g); });
   const peek = e => {
     const a = e.target.closest('.mega-links a'), img = document.getElementById('mega-photo');
     if (a && img) { const src = catPhoto(megaGender, a.dataset.cat); if (src && img.getAttribute('src') !== src) img.src = src; }
