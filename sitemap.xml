@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://zenoot.web.id/kategori/wanita/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -56,17 +56,20 @@
   </url>
   <url>
     <loc>https://zenoot.web.id/kategori/sweater-wanita/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zenoot.web.id/produk/sweater-rajut-leopard-wanita-korean-style/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://xvaxwxnvjzrazxgdxsrt.supabase.co/storage/v1/object/public/product-photos/1798205278468-rx6jv.jpg</image:loc>
+      <image:loc>https://xvaxwxnvjzrazxgdxsrt.supabase.co/storage/v1/object/public/product-photos/1798476307016-6ip0a.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://xvaxwxnvjzrazxgdxsrt.supabase.co/storage/v1/object/public/product-photos/1798476307649-3y5r7.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://xvaxwxnvjzrazxgdxsrt.supabase.co/storage/v1/object/public/product-photos/1793944663070-rmkyn.jpg</image:loc>
@@ -85,9 +88,6 @@
     </image:image>
     <image:image>
       <image:loc>https://xvaxwxnvjzrazxgdxsrt.supabase.co/storage/v1/object/public/product-photos/1793944665732-oc329.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://xvaxwxnvjzrazxgdxsrt.supabase.co/storage/v1/object/public/product-photos/variant-1793944670229-wjz70.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -152,7 +152,7 @@
   </url>
   <url>
     <loc>https://zenoot.web.id/produk/starla-cardigan-rajut-wanita-kancing-gold-acrylic/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -212,7 +212,7 @@
   </url>
   <url>
     <loc>https://zenoot.web.id/produk/reiko-polo-knit-wanita-atasan-rajut-lengan-panjang/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://zenoot.web.id/produk/polo-rumy-polo-knit-wanita/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -272,7 +272,7 @@
   </url>
   <url>
     <loc>https://zenoot.web.id/produk/yuna-polo-strip/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -287,7 +287,7 @@
   </url>
   <url>
     <loc>https://zenoot.web.id/produk/mayra-cardigan-rajut-komputer-wanita-acrylic-premium/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -317,7 +317,7 @@
   </url>
   <url>
     <loc>https://zenoot.web.id/produk/calyra-cardigan-rajut-wanita-motif-bunga-premium/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
