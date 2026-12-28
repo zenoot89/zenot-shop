@@ -1143,7 +1143,7 @@
       body.view-home:not(.d-past) header:not(:has(.mega:not([hidden]))) .logo img{filter:brightness(0) invert(1)}
       body.view-home:not(.d-past) header:not(:has(.mega:not([hidden]))) .header-inner .icon-btn svg{stroke:#fff!important}
       body.view-home .head-nav button[data-home]{border-bottom-color:currentColor}
-      .d-hero{position:relative;height:100vh;min-height:520px;background:#292A31;color:#fff;overflow:hidden}
+      .d-hero{position:sticky;top:0;height:100vh;min-height:520px;background:#292A31;color:#fff;overflow:hidden}
       /* Foto tegak dari HP: tampil utuh di kanan, sisanya versi buram foto yang sama */
       .d-hero img{position:absolute}
       .d-hero .d-blur{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(36px);transform:scale(5);transform-origin:left top}
@@ -1153,6 +1153,8 @@
       .d-hero div{position:absolute;z-index:1;left:64px;bottom:14vh;max-width:620px}
       .d-hero h2{font-size:clamp(40px,4.6vw,76px);font-weight:300;line-height:1.1;margin-bottom:32px}
       .d-hero button{background:#F1F1F3;color:#111114;border:none;border-radius:999px;padding:18px 34px;font:inherit;font-weight:700;cursor:pointer}
+      /* Foto diam, isi di bawahnya naik menutupi foto */
+      .d-body{position:relative;z-index:2;background:var(--surface);overflow:hidden}
       .d-sec{padding:88px 64px 0}
       .d-sec.rv{opacity:0;transform:translateY(48px);transition:opacity .8s ease,transform .8s ease}
       .d-sec.rv.in{opacity:1;transform:none}
@@ -1313,9 +1315,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </div>
   <div class="d-home">
     <div class="d-hero"><img class="d-blur" id="d-hero-blur" alt=""><img class="d-photo" id="d-hero-img" alt="Koleksi rajut Zenoot"><div><h2 id="d-hero-title">Playful Knitwear, Everyday Confidence</h2><button type="button" onclick="goAllProducts()">Lihat Semua Produk &rarr;</button></div></div>
+    <div class="d-body">
     <section class="d-sec"><p class="d-label">Belanja / Per Kategori</p><div class="d-cats" id="d-cats"></div></section>
     <section class="d-sec"><p class="d-label">Pilihan / Produk Unggulan</p><div class="home-grid" id="d-featured"></div></section>
     <button type="button" class="d-all d-sec" onclick="goAllProducts()"><span>Lihat semua knitwear</span><span>&rarr;</span></button>
+    </div>
   </div>
   <div class="home-hero" id="home-hero"><div class="loading-state">Memuat...</div></div>
   <div class="home-sec-head home-cat-head" id="home-cat-head" hidden><h2>Kategori</h2></div>
@@ -2373,7 +2377,7 @@ if ('IntersectionObserver' in window) document.addEventListener('DOMContentLoade
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.d-sec').forEach(el => { el.classList.add('rv'); io.observe(el); });
 });
-window.addEventListener('scroll', () => document.body.classList.toggle('d-past', window.scrollY > 40), { passive: true });
+window.addEventListener('scroll', () => document.body.classList.toggle('d-past', window.scrollY > window.innerHeight - 72), { passive: true });
 
 function renderStore(d) {
   const box = document.getElementById('m-store');
