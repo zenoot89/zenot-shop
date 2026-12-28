@@ -1103,6 +1103,32 @@
       .cat-card strong{display:block;font-size:26px;font-weight:400;margin:4px 0}
       .cat-card img{width:42%;height:100%;object-fit:cover;object-position:center top}
     }
+    .m-home{display:none}
+    @media(max-width:899px){
+      .m-home{display:block;padding:32px 8px 24px}
+      body.view-home .home-more{display:none}
+      body.view-home :is(#home-sec-new,#home-sec-disc,#home-sec-all){display:none!important}
+      .m-title{font-size:27px;font-weight:400;margin-bottom:14px}
+      .m-koleksi{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:36px}
+      .m-kol{position:relative;flex:0 0 74%;aspect-ratio:4/5;border:none;border-radius:20px;overflow:hidden;background:#292A31;color:#fff;scroll-snap-align:start;text-align:left;font:inherit;padding:0}
+      .m-kol img{width:100%;height:100%;object-fit:cover;object-position:center top}
+      .m-kol span{position:absolute;left:0;right:0;bottom:0;padding:50px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+      .m-kol small{display:block;font-size:11px;letter-spacing:.14em}
+      .m-kol strong{font-size:28px;font-weight:400}
+      .m-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+      .m-head button{background:none;border:none;border-bottom:1px solid var(--ink);font:inherit;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+      #m-featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+      .m-store{margin-top:36px;border-radius:20px;overflow:hidden;background:var(--bg);border:1px solid var(--border)}
+      .m-store[hidden]{display:none}
+      .m-store img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+      .m-store>div{padding:22px}
+      .m-store small{letter-spacing:.2em;font-size:11px;color:var(--muted)}
+      .m-store h3{font-size:26px;font-weight:400;margin:8px 0}
+      .m-store p{margin-bottom:16px;line-height:1.5}
+      .m-store dl{display:flex;gap:14px;border-top:1px solid var(--border);padding:12px 0}
+      .m-store dt{width:80px;flex:none;color:var(--muted)}
+      .m-store a{display:block;text-align:center;background:var(--cta);color:#fff;border-radius:999px;padding:15px;font-weight:700;text-decoration:none;margin-top:8px}
+    }
     .home-more{display:flex;justify-content:center;margin:32px 0 8px}
     @media(max-width:560px){.footer-grid{grid-template-columns:1fr 1fr;gap:28px 16px}.footer-brand-col,.footer-col-belanja,.footer-grid>.footer-col:last-child{grid-column:1/-1}}
     /* ===== PDP: foto varian ala Shopee + ukuran foto dan judul (paling akhir supaya menang urutan) ===== */
@@ -1238,6 +1264,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <img id="m-hero-img" alt="Koleksi rajut Zenoot">
     <div class="m-top"><img src="img/zenoot-shop-logo-black.png" alt="Zenoot"><button type="button" aria-label="Cari produk" onclick="goAllProducts();setTimeout(()=>document.getElementById('search-input').focus(),50)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button></div>
     <div class="m-copy"><h2 id="m-hero-title">Playful Knitwear, Everyday Confidence</h2><button type="button" onclick="goAllProducts()">Belanja Koleksi &rarr;</button><p><b>Member baru</b>Voucher gratis ongkir Rp25.000</p></div>
+  </div>
+  <div class="m-home">
+    <h3 class="m-title">Koleksi</h3>
+    <div class="m-koleksi" id="m-koleksi"></div>
+    <div class="m-head"><h3 class="m-title">Produk Unggulan</h3><button type="button" onclick="goAllProducts()">Lihat Semua</button></div>
+    <div class="home-grid" id="m-featured"></div>
+    <div class="m-store" id="m-store" hidden></div>
   </div>
   <div class="home-hero" id="home-hero"><div class="loading-state">Memuat...</div></div>
   <div class="home-sec-head home-cat-head" id="home-cat-head" hidden><h2>Kategori</h2></div>
@@ -1861,6 +1894,7 @@ async function loadProducts() {
   if (error) { console.error(error); return; }
   products = data || [];
   loadHomeHero();
+  renderMHome();
   renderProducts();
   renderHome();
   renderDrawerSubs();
@@ -2258,11 +2292,37 @@ function renderCatCards() {
     window.scrollTo({ top: 0 });
   };
 }
+function renderMHome() {
+  const box = document.getElementById('m-koleksi'), grid = document.getElementById('m-featured');
+  if (!box || !grid) return;
+  box.innerHTML = ['pria', 'wanita', 'anak'].map(g => {
+    const n = products.filter(p => (p.gender || '').toLowerCase() === g).length, src = catPhoto(g);
+    return `<button type="button" class="m-kol" data-g="${g}" ${n ? '' : 'disabled'}>${src ? `<img src="${chatEsc(src)}" alt="" loading="lazy">` : ''}<span><small>${n ? n + ' PRODUK' : 'SEGERA HADIR'}</small><strong>${capitalize(g)}</strong></span></button>`;
+  }).join('');
+  box.onclick = e => {
+    const b = e.target.closest('.m-kol');
+    if (!b) return;
+    catalogAll = false;
+    setFilterGender(b.dataset.g, 'all');
+    window.scrollTo({ top: 0 });
+  };
+  grid.innerHTML = products.slice(0, 6).map(p => cardHtml(p)).join('');
+}
+function renderStore(d) {
+  const box = document.getElementById('m-store');
+  if (!box || !d || (!d.alamat_text && !d.home_store_url)) return;
+  const maps = d.maps_url ? (/^https?:/i.test(d.maps_url) ? d.maps_url : 'https://' + d.maps_url) : '';
+  const row = (label, val) => val ? `<dl><dt>${label}</dt><dd>${chatEsc(val)}</dd></dl>` : '';
+  box.innerHTML = `${d.home_store_url ? `<img src="${chatEsc(d.home_store_url)}" alt="Toko Zenoot" loading="lazy">` : ''}<div><small>MAMPIR LANGSUNG</small><h3>Kunjungi toko kami</h3><p>Lihat, pegang, dan coba langsung rajutan Zenoot di Bandung.</p>${row('Alamat', d.alamat_text)}${row('Jam buka', d.home_store_hours)}${maps ? `<a href="${chatEsc(maps)}" target="_blank" rel="noopener">Buka di Google Maps</a>` : ''}</div>`;
+  box.hidden = false;
+}
+
 // Foto & judul beranda diatur di Seller Center > Link Toko. Kalau belum diisi, dipakai foto produk pertama.
 async function loadHomeHero() {
   const img = document.getElementById('m-hero-img');
   let data = null;
-  try { ({ data } = await sb.from('bio_links').select('home_hero_url,home_title').eq('id', 1).maybeSingle()); } catch (_) {}
+  try { ({ data } = await sb.from('bio_links').select('*').eq('id', 1).maybeSingle()); } catch (_) {}
+  renderStore(data);
   if (data?.home_title) document.getElementById('m-hero-title').textContent = data.home_title;
   const src = data?.home_hero_url || (products.find(p => p.image_url) || {}).image_url;
   if (src) img.src = src;
@@ -2338,6 +2398,7 @@ function closeMega() {
 function renderDrawerSubs() {
   renderHeadNav();
   renderProdTabs();
+  renderMHome();
   allCategories.filter(c => !c.parent_id).forEach(top => {
     const gKey = top.name.toLowerCase();
     const el = document.getElementById(`drawer-sub-${gKey}`);
