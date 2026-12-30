@@ -163,7 +163,7 @@
     .footer-seo a{color:var(--muted);text-decoration:none}
     .footer-seo a:hover{color:var(--ink);text-decoration:underline}
     @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}.footer-col-belanja{grid-column:1/-1}}
-    @media(max-width:768px){.footer-bottom{padding-bottom:84px}}
+    @media(max-width:768px){.footer-bottom{padding-bottom:16px}}
     @media(max-width:560px){.footer-grid{grid-template-columns:1fr;gap:28px}.footer-bottom a{margin:0 16px 0 0}}
     .icon-btn{background:none;border:none;cursor:pointer;padding:6px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
     .header-cart-count{position:absolute;top:0;right:0;background:var(--accent);color:#fff;border-radius:50%;min-width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;padding:0 2px}
@@ -1055,7 +1055,7 @@
     .bottom-nav-item.active span{font-weight:800}
     .bn-pill .header-cart-count{top:-2px;right:8px}
     @media(max-width:899px){
-      body{padding-bottom:64px}
+      body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
       .chat-fab,.toast{bottom:82px}
       /* Keranjang dan Akun berhenti di atas menu bawah; saat checkout menu bawah tertutup seperti biasa */
       body:has(#cart-drawer.open .cart-panel:not(.co-mode)) .bottom-nav,body:has(#side-panel.open[data-tab]) .bottom-nav{z-index:602}
@@ -1213,7 +1213,47 @@
     /* Android: satu geseran = satu foto (tanpa melompati foto) */
     .is-android .modal-carousel{overscroll-behavior-x:contain}
     .is-android .modal-carousel-slide{scroll-snap-stop:always}
-</style>
+    /* Footer: marketplace & sosmed satu baris */
+    .footer-social{flex-wrap:nowrap;gap:8px}
+    .footer-col .footer-social a{width:38px;height:auto;min-width:0;flex:0 1 38px;aspect-ratio:1}
+    .footer-mp-list{flex-wrap:nowrap;gap:8px}
+    .footer-inner .footer-mp a{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;max-width:150px;height:42px;margin:0;background:#fff;border:1px solid var(--border);border-radius:10px}
+    .footer-inner .footer-mp img{max-width:82%;max-height:22px}
+    .footer-strip{display:none}
+    @media(min-width:901px){
+      .footer-grid{grid-template-columns:1.1fr 2.1fr 1fr .9fr 1.7fr;padding-bottom:20px}
+      .footer-strip{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 0;border-top:1px solid var(--border)}
+      .footer-strip .footer-pay{margin:0;gap:10px 12px}
+      .footer-strip .footer-mp{margin:0 0 0 auto;flex-shrink:0}
+      .footer-strip .footer-mp h4{display:none}
+      .footer-inner .footer-strip .footer-mp a{flex:0 0 108px}
+    }
+    /* Layar Masuk / Daftar */
+    .side-panel-logo{display:none;height:30px;width:auto}
+    .side-panel.auth .side-panel-title{display:none}
+    .side-panel.auth .side-panel-logo{display:block}
+    .side-panel.auth .drawer-header{border-bottom:0}
+    .side-panel.auth .drawer-header .drawer-close{width:36px;height:36px;border-radius:50%;background:#f0f0f1}
+    @media(max-width:768px){.side-panel.auth{width:100%;max-width:100%}}
+    .au h2{font-size:34px;color:var(--ink);margin:4px 0 6px}
+    .au-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+    .au-tabs{display:flex;background:#f0f0f1;border-radius:14px;padding:4px;margin-bottom:18px}
+    .au-tabs button{flex:1;border:0;background:none;padding:11px;border-radius:11px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+    .au-tabs button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+    .au-google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border:1px solid #8a8a90;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+    .au-or{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:12px;color:var(--muted)}
+    .au-or::before,.au-or::after{content:"";flex:1;height:1px;background:var(--border)}
+    .au-box{border:1px solid #8a8a90;border-radius:14px;margin-bottom:12px}
+    .au-box label{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:52px;font-size:14px;color:var(--ink)}
+    .au-box label+label{border-top:1px solid var(--border)}
+    .au-box span{width:92px;flex-shrink:0}
+    .au-box input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink)}
+    .au-link{border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:600;color:var(--sec);cursor:pointer}
+    .au-main{width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+    .au-msg{font-size:12.5px;margin-top:10px;color:#c0392b}
+    .au-terms{text-align:center;font-size:12px;color:var(--muted);margin-top:18px}
+    .au-terms a{color:var(--ink)}
+  </style>
 <script src="slug-map.js"></script>
 <!-- Google tag (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7FWQWZXVM5"></script>
@@ -1295,6 +1335,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="side-panel" id="side-panel">
   <div class="drawer-header">
     <p class="side-panel-title" id="side-panel-title">Wishlist</p>
+    <img class="side-panel-logo" src="/img/zenoot-shop-logo-black.png" alt="Zenoot Knitwear">
     <div class="side-panel-actions">
       <button class="drawer-close side-panel-acc" id="side-panel-acc" onclick="renderAccountDetail()" aria-label="Akun dan alamat" style="display:none">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
@@ -1402,6 +1443,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <div class="footer-mp" id="footer-mp" hidden><h4>Belanja di Marketplace</h4><div class="footer-mp-list"></div></div>
       </div>
     </div>
+    <div class="footer-strip" id="footer-strip"></div>
     <div class="footer-bottom">
       <span>&copy; <span id="footer-year"></span> ZENOOT &middot; Produsen sweater rajut &amp; knitwear di Bandung, Jawa Barat</span>
     </div>
@@ -1762,6 +1804,8 @@ const PAYMENT_ONLINE_ENABLED = true;
 const PAYMENT_ONLINE_TEST_MODE = false;
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// Dibuka dari link 'Lupa kata sandi' di email
+sb.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') setTimeout(renderNewPassword, 600); });
 
 // ===================== ANALYTICS (buat dashboard "Performa Toko" di admin) =====================
 // ID pengunjung disimpan di localStorage biar identitas browser sama tetap kekenal tiap kunjungan
@@ -2529,6 +2573,7 @@ function renderFooterBelanja() {}
 // ===================== SIDE PANEL (Wishlist / Akun) =====================
 function openSidePanel(title, bodyHtml) {
   toggleDrawer(false);
+  document.getElementById('side-panel').classList.remove('auth');
   document.getElementById('side-panel-title').textContent = title;
   const accBtn = document.getElementById('side-panel-acc'); if (accBtn) accBtn.style.display = 'none';   // ikon akun hanya untuk Akun Saya
   document.getElementById('side-panel-body').innerHTML = bodyHtml;
@@ -2616,38 +2661,69 @@ async function openAccount() {
 
 function showAccountTab(tab) { accountTab = tab; renderAccountAuth(); }
 
+function authPanel(html) {
+  openSidePanel('Akun', `<div class="au">${html}</div>`);
+  document.getElementById('side-panel').classList.add('auth');
+}
+function auField(id, label, type, ph, ac) {
+  const eye = type === 'password' ? `<button type="button" class="au-link" onclick="auEye(this)">Lihat</button>` : '';
+  return `<label><span>${label}</span><input id="${id}" type="${type}" placeholder="${ph}" autocomplete="${ac}">${eye}</label>`;
+}
+function auEye(btn) {
+  const i = btn.previousElementSibling, show = i.type === 'password';
+  i.type = show ? 'text' : 'password';
+  btn.textContent = show ? 'Tutup' : 'Lihat';
+}
 function renderAccountAuth() {
-  const loginHtml = `
-    <div class="acc-form">
-      <h4 style="margin-bottom:14px">Masuk</h4>
-      <button onclick="doGoogleAuth()" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:500;margin-bottom:16px">
-        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.9 18.9 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.3-2.1 14-5.5l-6.5-5.5C29.4 34.9 26.8 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.6 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.2-4.1 5.6l6.5 5.5C39.9 37 44 31 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
-        Masuk dengan Google
-      </button>
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><div style="flex:1;height:1px;background:var(--border)"></div><span style="font-size:11px;color:var(--muted);text-transform:uppercase">Atau</span><div style="flex:1;height:1px;background:var(--border)"></div></div>
-      <input class="form-input" id="acc-login-email" type="email" placeholder="Email" style="margin-bottom:10px"/>
-      <input class="form-input" id="acc-login-pass" type="password" placeholder="Password" style="margin-bottom:10px"/>
-      <p class="hidden" id="acc-login-err" style="color:#c0392b;font-size:12px;margin-bottom:10px"></p>
-      <button class="btn-primary" onclick="doBuyerLogin()">Masuk</button>
-      <p style="text-align:center;font-size:13px;margin-top:14px;color:var(--muted)">Belum punya akun? <a href="#" onclick="showAccountTab('daftar');return false" style="color:var(--ink)">Daftar</a></p>
-    </div>`;
-  const regHtml = `
-    <div class="acc-form">
-      <h4 style="margin-bottom:14px">Daftar Akun Baru</h4>
-      <button onclick="doGoogleAuth()" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:500;margin-bottom:16px">
-        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.9 18.9 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.3-2.1 14-5.5l-6.5-5.5C29.4 34.9 26.8 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.6 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.2-4.1 5.6l6.5 5.5C39.9 37 44 31 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
-        Daftar dengan Google
-      </button>
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><div style="flex:1;height:1px;background:var(--border)"></div><span style="font-size:11px;color:var(--muted);text-transform:uppercase">Atau isi manual</span><div style="flex:1;height:1px;background:var(--border)"></div></div>
-      <input class="form-input" id="acc-reg-name" placeholder="Nama Lengkap" style="margin-bottom:10px"/>
-      <input class="form-input" id="acc-reg-wa" placeholder="No. WhatsApp" style="margin-bottom:10px"/>
-      <input class="form-input" id="acc-reg-email" type="email" placeholder="Email" style="margin-bottom:10px"/>
-      <input class="form-input" id="acc-reg-pass" type="password" placeholder="Password (min 6 karakter)" style="margin-bottom:10px"/>
-      <p class="hidden" id="acc-reg-err" style="color:#c0392b;font-size:12px;margin-bottom:10px"></p>
-      <button class="btn-primary" onclick="doBuyerRegister()">Daftar</button>
-      <p style="text-align:center;font-size:13px;margin-top:14px;color:var(--muted)">Sudah punya akun? <a href="#" onclick="showAccountTab('masuk');return false" style="color:var(--ink)">Masuk</a></p>
-    </div>`;
-  openSidePanel('Akun', accountTab === 'masuk' ? loginHtml : regHtml);
+  const login = accountTab === 'masuk';
+  const fields = login
+    ? auField('acc-login-email', 'Email', 'email', 'nama@email.com', 'email') + auField('acc-login-pass', 'Kata sandi', 'password', '••••••••', 'current-password')
+    : auField('acc-reg-name', 'Nama', 'text', 'Nama lengkap', 'name') + auField('acc-reg-wa', 'WhatsApp', 'tel', '08xxxxxxxxxx', 'tel') + auField('acc-reg-email', 'Email', 'email', 'nama@email.com', 'email') + auField('acc-reg-pass', 'Kata sandi', 'password', 'Min. 6 karakter', 'new-password');
+  authPanel(`<h2>${login ? 'Masuk' : 'Daftar'}</h2><p class="au-sub">Belanja, lacak pesanan, dan simpan alamat.</p>
+    <div class="au-tabs"><button class="${login ? 'on' : ''}" onclick="showAccountTab('masuk')">Masuk</button><button class="${login ? '' : 'on'}" onclick="showAccountTab('daftar')">Daftar</button></div>
+    <button class="au-google" onclick="doGoogleAuth()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.9 18.9 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.3-2.1 14-5.5l-6.5-5.5C29.4 34.9 26.8 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.6 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.2-4.1 5.6l6.5 5.5C39.9 37 44 31 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>${login ? 'Masuk' : 'Daftar'} dengan Google</button>
+    <div class="au-or">atau dengan email</div>
+    <div class="au-box">${fields}</div>
+    ${login ? '<div style="text-align:right"><button class="au-link" onclick="renderForgot()">Lupa kata sandi?</button></div>' : ''}
+    <p class="au-msg hidden" id="${login ? 'acc-login-err' : 'acc-reg-err'}"></p>
+    <button class="au-main" onclick="${login ? 'doBuyerLogin()' : 'doBuyerRegister()'}">${login ? 'Masuk' : 'Daftar'}</button>
+    <p class="au-terms">Melanjutkan, kamu setuju <a href="/syarat-ketentuan.html">Syarat</a> &amp; <a href="/privacy.html">Kebijakan Privasi</a>.</p>`);
+}
+function auMsg(text, ok) {
+  const el = document.getElementById('au-msg');
+  el.textContent = text; el.style.color = ok ? '#1e7a4c' : '#c0392b'; el.classList.remove('hidden');
+}
+function renderForgot() {
+  const typed = document.getElementById('acc-login-email')?.value.trim() || '';
+  authPanel(`<h2>Lupa kata sandi</h2><p class="au-sub">Link untuk membuat kata sandi baru dikirim ke email kamu.</p>
+    <div class="au-box">${auField('au-forgot-email', 'Email', 'email', 'nama@email.com', 'email')}</div>
+    <p class="au-msg hidden" id="au-msg"></p>
+    <button class="au-main" onclick="doForgot(this)">Kirim link</button>
+    <p class="au-terms"><button class="au-link" onclick="showAccountTab('masuk')">← Kembali ke Masuk</button></p>`);
+  document.getElementById('au-forgot-email').value = typed;
+}
+async function doForgot(btn) {
+  const email = document.getElementById('au-forgot-email').value.trim();
+  if (!email.includes('@')) return auMsg('Isi email yang benar.');
+  btn.disabled = true;
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/' });
+  if (error) { btn.disabled = false; return auMsg('Gagal mengirim. Coba lagi beberapa menit, atau hubungi Admin.'); }
+  auMsg('Kalau email ini terdaftar, link sudah dikirim. Cek juga folder spam.', true);
+}
+function renderNewPassword() {
+  authPanel(`<h2>Kata sandi baru</h2><p class="au-sub">Buat kata sandi minimal 6 karakter.</p>
+    <div class="au-box">${auField('au-new-pass', 'Kata sandi', 'password', 'Min. 6 karakter', 'new-password')}</div>
+    <p class="au-msg hidden" id="au-msg"></p>
+    <button class="au-main" onclick="doNewPassword(this)">Simpan</button>`);
+}
+async function doNewPassword(btn) {
+  const password = document.getElementById('au-new-pass').value;
+  if (password.length < 6) return auMsg('Kata sandi minimal 6 karakter.');
+  btn.disabled = true;
+  const { error } = await sb.auth.updateUser({ password });
+  if (error) { btn.disabled = false; return auMsg('Gagal menyimpan. Minta link baru lewat Lupa kata sandi.'); }
+  closeSidePanel();
+  showToast('Kata sandi diganti ✓');
 }
 
 // ===================== PESANAN & PELACAKAN RESI =====================
@@ -6107,9 +6183,9 @@ window.addEventListener('popstate', () => {
 const FOOTER_SOCIAL = { instagram: '', tiktok: '', youtube: '', pinterest: '' };
 // Marketplace: link dari Seller Center > Link Toko; yang kosong tidak tampil.
 const FOOTER_MARKETS = [
-  { n: 'Shopee', k: 'shopee_url', f: 'mp-shopee.png', w: 296, h: 96, url: '' },
-  { n: 'TikTok Shop', k: 'tiktokshop_url', f: 'mp-tiktokshop.png', w: 534, h: 96, url: '' },
   { n: 'Lazada', k: 'lazada_url', f: 'mp-lazada.png', w: 360, h: 96, url: '' },
+  { n: 'TikTok Shop', k: 'tiktokshop_url', f: 'mp-tiktokshop.png', w: 534, h: 96, url: '' },
+  { n: 'Shopee', k: 'shopee_url', f: 'mp-shopee.png', w: 296, h: 96, url: '' },
 ];
 function footerSafeSocial(raw, baseHost) {
   let u = String(raw || '').trim();
@@ -6545,6 +6621,15 @@ trackEvent('view_store');
 document.getElementById('footer-year').textContent = new Date().getFullYear();
 renderFooterExtras();
 loadFooterSocial();
+// Laptop: logo pembayaran & marketplace pindah ke satu baris bawah; HP tetap di kolomnya
+const footerWide = matchMedia('(min-width:901px)');
+function placeFooter() {
+  const pay = document.getElementById('footer-pay'), mp = document.getElementById('footer-mp');
+  if (footerWide.matches) document.getElementById('footer-strip').append(pay, mp);
+  else { document.querySelector('.footer-brand-col').append(pay); document.getElementById('footer-social').after(mp); }
+}
+footerWide.addEventListener('change', placeFooter);
+placeFooter();
 vouchersReady = loadVouchersForPromo();
 vouchersReady.then(() => { setTimeout(maybeShowWelcome, WELCOME_DELAY_MS); });
 sb.auth.getSession().then(async ({data}) => {
